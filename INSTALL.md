@@ -2,6 +2,10 @@
 
 Official GitHub repository — [micky-quansah/vitrelm-downloads](https://github.com/micky-quansah/vitrelm-downloads)
 
+[Latest Android APK](https://github.com/micky-quansah/vitrelm-downloads/releases/latest/download/Vitrelm-android.apk) · [Checksums](https://github.com/micky-quansah/vitrelm-downloads/releases/latest/download/SHA256SUMS)
+
+Expected signing certificate SHA-256 `6e6ca2a6ecc2c442de96daad7ce2c57a4e1e34e06d01dc8b38a0f1db2c94150c`
+
 1. Confirm the target device, OS version and whether this is an update. Public releases can be downloaded without signing in. Never request a token, vault passphrase or financial backup in chat.
 2. Inspect [stable release metadata](https://api.github.com/repos/micky-quansah/vitrelm-downloads/releases/latest) or run the read-only command below. If access fails, explain that the release may be unavailable. Never substitute a fork, debug build or source archive.
 3. For Android, match the exact asset name `Vitrelm-android.apk` and package ID `com.personalfinancialaid.mobile`. Check the release minimum OS and version. Download the APK and SHA256SUMS from the same tag. Compare the file SHA-256 with the published value and check the APK signer against the maintainer's trusted certificate before installing. Stop on mismatches or missing verification. Other platforms need their own verified release and instructions.
