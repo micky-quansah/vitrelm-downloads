@@ -2,6 +2,16 @@
 
 Vitrelm helps you track spending, plan a budget, manage debts and follow investments in Ghana. Your records stay on your device. You can use the app offline without creating an account.
 
+## Try the free beta
+
+[**Choose your device**](https://micky-quansah.github.io/vitrelm-downloads/) · [**Open the demo**](https://micky-quansah.github.io/vitrelm-downloads/app/) · [Practice with a blank profile](https://micky-quansah.github.io/vitrelm-downloads/app/?practice=1)
+
+On **iPhone or iPad**, open the demo in Safari, tap **Share → Add to Home Screen**, enable **Open as Web App** if offered and tap **Add**. Launch it from the icon while online and wait for **Offline ready**.
+
+Use fictional information only. The demo resets on reload. Practice saves entries in this browser, unencrypted unless you enable vault encryption. Clearing site data may erase them. Native features such as biometric unlock and Nearby Sync are unavailable in this web beta.
+
+Tap **Send feedback**, review your answers, then share or copy them into a chat with the person who invited you. The beta stores no responses on a server. Use **Settings → Beta testing** to check for updates or enable daily GitHub checks. The original downloads below predate these web features.
+
 ## Download Vitrelm 1.3.5
 
 Choose **one file** for your device. No GitHub account is needed. Skip GitHub’s automatic “Source code” archives.
@@ -19,7 +29,7 @@ Choose **one file** for your device. No GitHub account is needed. Skip GitHub’
 
 **Updating?** Export an encrypted backup from Settings first. Save it outside the app and keep the passphrase safe. A CSV or PDF cannot restore your vault. If your records appear missing, stop and keep the old app and its data intact.
 
-**Before installing on a computer**, review the signing notes below. These desktop builds have been checked as packages but have not been installation-tested on target devices. There is no public iPhone or iPad installer.
+**Before installing on a computer**, review the signing notes below. These desktop builds have been checked as packages but have not been installation-tested on target devices. For iPhone and iPad use the web beta above.
 
 [Release notes](https://github.com/micky-quansah/vitrelm-downloads/releases/tag/v1.3.5) · [Desktop SHA-256 checksums](https://github.com/micky-quansah/vitrelm-downloads/releases/download/v1.3.5/SHA256SUMS-desktop.txt) · [Android SHA-256 checksum](https://github.com/micky-quansah/vitrelm-downloads/releases/download/v1.3.5/SHA256SUMS) · [All releases](https://github.com/micky-quansah/vitrelm-downloads/releases)
 

@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.github.com/repos/micky-quansah/vitrelm-downloads/releases/latest; font-src 'self'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'self'" />
+    <title>Vitrelm</title>
+    <meta name="description" content="A Ghana-first dashboard for budgeting, savings, debt, investments, benefits, and practical financial decisions." />
+    <link rel="icon" type="image/png" href="assets/vitrelm.png" />
+    <link rel="stylesheet" href="styles.css?v=573f60332cd7" />
+    <link rel="stylesheet" href="tbill-tracker.css?v=fb33902433f1" />
+    <link rel="stylesheet" href="design.css?v=e311dbebc124" />
+    <link rel="stylesheet" href="beta.css?v=be758b719202" />
+  <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="apple-touch-icon" href="./icon-180.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Vitrelm">
+    <meta name="theme-color" content="#103c37">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Primary navigation">
+        <div class="brand-block">
+          <span class="brand-mark" aria-hidden="true"><img src="assets/vitrelm.png" alt="" /></span>
+          <div>
+            <p class="eyebrow">Ghana-first</p>
+            <h1>Vitrelm</h1>
+          </div>
+        </div>
+
+        <nav class="nav-list" id="desktopNav"></nav>
+
+        <section class="sidebar-panel">
+          <p class="eyebrow">Monthly focus</p>
+          <strong>Build your starting point</strong>
+          <span>Add your first income or expense to begin.</span>
+        </section>
+      </aside>
+
+      <div class="main-area">
+        <div class="season-drift" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <header class="topbar">
+          <button class="menu-button" id="menuButton" aria-label="Open menu">Menu</button>
+          <div class="profile-switcher">
+            <label for="profileSelect">Profile</label>
+            <select id="profileSelect">
+              <option>Personal Profile</option>
+              <option>Business Profile</option>
+              <option>Family Profile</option>
+            </select>
+          </div>
+          <div class="topbar-actions">
+            <div class="search-shell" id="globalSearchPanel">
+              <label class="search-field" for="globalSearch">
+                <span>Search</span>
+                <input id="globalSearch" type="search" placeholder="Search records" aria-keyshortcuts="Meta+k Control+k" title="Search records (⌘K or Ctrl+K)" autocomplete="off" />
+              </label>
+              <div class="search-results" id="searchResults" role="group" aria-label="Search results" hidden></div>
+            </div>
+            <button class="ghost-button calculator-button" id="calculatorButton" type="button">Calculator</button>
+            <button class="ghost-button theme-button" id="themeButton" type="button">Dark mode</button>
+            <button class="ghost-button" id="privacyButton" type="button">Hide amounts</button>
+            <button class="ghost-button" id="remindersButton" type="button">Reminders</button>
+            <button class="lock-button" id="lockButton" type="button">Lock</button>
+          </div>
+        </header>
+
+        <main id="app" class="content" tabindex="-1"></main>
+      </div>
+    </div>
+
+    <nav class="bottom-nav" id="mobileNav" aria-label="Mobile navigation"></nav>
+
+    <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+    <aside class="mobile-drawer" id="mobileDrawer" aria-label="All navigation" hidden>
+      <div class="drawer-header">
+        <strong>All sections</strong>
+        <div class="toolbar"><button class="ghost-button" id="mobileCalculatorButton" type="button">Calculator</button><button class="ghost-button" id="mobileThemeButton" type="button">Dark mode</button><button class="ghost-button" id="closeDrawer" type="button">Close</button></div>
+      </div>
+      <nav class="nav-list" id="drawerNav"></nav>
+    </aside>
+
+    <button class="sticky-action" id="stickyAddTransaction" type="button">Add Transaction</button>
+
+    <div class="lock-screen" id="lockScreen" hidden>
+      <div class="lock-card">
+        <span class="brand-mark" aria-hidden="true"><img src="assets/vitrelm.png" alt="" /></span>
+        <p class="eyebrow">Encrypted local vault</p>
+        <h2>Vitrelm is locked</h2>
+        <p>Your financial information is encrypted on this device.</p>
+        <form id="unlockForm" class="unlock-form">
+          <input class="visually-hidden" name="username" type="text" value="local-financial-vault" autocomplete="username" tabindex="-1" aria-hidden="true" />
+          <label for="unlockSecret">PIN or passphrase</label>
+          <input id="unlockSecret" name="secret" type="password" minlength="6" maxlength="128" autocomplete="current-password" required />
+          <p class="form-error" id="unlockError" role="alert"></p>
+          <button class="primary-button" id="unlockButton" type="submit">Unlock</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <dialog id="transactionDialog" class="modal" aria-labelledby="transactionDialogTitle">
+      <form method="dialog" class="modal-card" id="transactionForm" autocomplete="off">
+        <div class="modal-header">
+          <div>
+            <p class="eyebrow">Quick add</p>
+            <h2 id="transactionDialogTitle">Add Transaction</h2>
+          </div>
+          <button class="ghost-button" id="closeTransactionDialog" type="button">Close</button>
+        </div>
+        <div class="form-grid">
+          <label>
+            Amount <small>Monthly gross amount for employment income</small>
+            <input name="amount" type="number" min="0" step="0.01" placeholder="0.00" required />
+          </label>
+          <label>
+            Type
+            <select name="type">
+              <option>Expense</option>
+              <option>Income</option>
+              <option>Transfer</option>
+              <option>Loan received</option>
+            </select>
+          </label>
+          <label>
+            Category
+            <select name="category" data-transaction-category></select>
+          </label>
+          <label>Date <input name="date" type="date" required /></label>
+          <label>
+            Account
+            <select name="accountId" data-account-select required></select>
+            <small>Create named bank, MoMo, or cash accounts from Accounts.</small>
+          </label>
+          <label data-loan-funding>Funded by loan (optional)
+            <select name="fundingDebtId"><option value="">Not assigned to a loan</option></select>
+            <small>Assigns the whole expense, including charges, to this loan. For mixed funding, enter separate amounts and charge fees only once. Choose the account you actually paid from.</small>
+          </label>
+          <label data-loan-debt hidden>
+            Existing debt
+            <select name="debtId"></select>
+            <small>Select the debt you already created. Choose the bank, MoMo, or Cash account that received the loan. This records the deposit only; the debt balance stays unchanged. Do not enter it again if it is already included in your account opening balance.</small>
+          </label>
+          <label data-transfer-destination hidden>
+            To account
+            <select name="toAccountId" data-account-select-destination></select>
+          </label>
+          <label data-fee-fields>
+            Provider service charge
+            <select name="feeMode"><option value="auto">Automatic estimate</option><option value="none">No charge</option><option value="manual">Enter actual charge</option></select>
+            <small>Uses your editable provider rule from Settings.</small>
+          </label>
+          <label data-fee-fields data-manual-fee hidden>
+            Actual service charge
+            <input name="manualServiceFee" type="number" min="0" step="0.01" value="0" />
+          </label>
+          <output class="fee-summary wide" data-fee-fields data-fee-summary></output>
+          <label data-tax-fields hidden>
+            Ghana tax treatment
+            <select name="taxTreatment">
+              <option value="gra-resident">Employment PAYE — resident</option>
+              <option value="gra-nonresident">Employment PAYE — non-resident</option>
+              <option value="gra-casual">Casual worker withholding</option>
+              <option value="none">No automatic deduction</option>
+              <option value="manual">Manual deduction rate</option>
+            </select>
+            <small>Salary defaults to resident PAYE; other income defaults to no automatic PAYE.</small>
+          </label>
+          <label data-tax-fields data-ssnit-fields hidden>
+            Basic salary portion
+            <input name="basicSalary" type="number" min="0" step="0.01" placeholder="Defaults to gross amount" />
+            <small>Used for the employee SSNIT contribution.</small>
+          </label>
+          <label data-tax-fields data-ssnit-fields hidden>
+            Include employee SSNIT
+            <select name="includeSsnit"><option value="yes">Yes — 5.5%</option><option value="no">No</option></select>
+          </label>
+          <label data-tax-fields data-approved-deductions hidden>
+            Other approved pre-tax deductions
+            <input name="otherPreTaxDeductions" type="number" min="0" step="0.01" value="0" />
+            <small>For qualifying deductions shown on your payroll record.</small>
+          </label>
+          <label data-tax-fields data-manual-tax hidden>
+            Manual deduction rate (%)
+            <input name="taxRate" type="number" min="0" max="100" step="0.01" value="0" />
+          </label>
+          <output class="tax-summary wide" data-tax-fields data-tax-summary hidden></output>
+          <label class="wide">
+            Note
+            <input name="note" placeholder="Optional note or reference" />
+          </label>
+        </div>
+        <p class="form-error" id="transactionError" role="alert"></p>
+        <menu class="modal-actions">
+          <button class="primary-button" value="save" type="submit">Save Transaction</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <dialog id="calculatorDialog" class="modal" aria-labelledby="calculatorDialogTitle">
+      <form method="dialog" class="modal-card calculator-card" id="calculatorForm">
+        <div class="modal-header">
+          <h2 id="calculatorDialogTitle">Calculator</h2>
+          <button class="ghost-button" id="closeCalculator" type="button">Close</button>
+        </div>
+        <div class="calculator-display">
+          <label class="calculator-expression">Expression
+            <input id="calculatorExpression" name="expression" type="text" inputmode="none" maxlength="80" autocomplete="off" placeholder="0" autofocus spellcheck="false" aria-describedby="calculatorHelp calculatorError" />
+          </label>
+          <div class="calculator-answer">
+            <button class="ghost-button calculator-copy" id="copyCalculatorResult" type="button" disabled aria-label="Copy result">Copy</button>
+            <output class="calculator-result" id="calculatorResult" for="calculatorExpression" aria-label="Result" aria-live="off">0</output>
+          </div>
+        </div>
+        <p class="form-error" id="calculatorError" role="alert"></p>
+        <span class="visually-hidden" id="calculatorStatus" role="status"></span>
+        <div class="calculator-keypad" aria-label="Calculator keypad">
+          <button type="button" data-calc-key="clear" aria-label="Clear all" id="clearCalculator">AC</button>
+          <button type="button" data-calc-key="backspace" aria-label="Backspace">⌫</button>
+          <button type="button" data-calc-key="%" aria-label="Percent">%</button>
+          <button type="button" data-calc-key="/" aria-label="Divide" class="calc-operator">÷</button>
+          <button type="button" data-calc-key="7" aria-label="7">7</button>
+          <button type="button" data-calc-key="8" aria-label="8">8</button>
+          <button type="button" data-calc-key="9" aria-label="9">9</button>
+          <button type="button" data-calc-key="*" aria-label="Multiply" class="calc-operator">×</button>
+          <button type="button" data-calc-key="4" aria-label="4">4</button>
+          <button type="button" data-calc-key="5" aria-label="5">5</button>
+          <button type="button" data-calc-key="6" aria-label="6">6</button>
+          <button type="button" data-calc-key="-" aria-label="Subtract" class="calc-operator">−</button>
+          <button type="button" data-calc-key="1" aria-label="1">1</button>
+          <button type="button" data-calc-key="2" aria-label="2">2</button>
+          <button type="button" data-calc-key="3" aria-label="3">3</button>
+          <button type="button" data-calc-key="+" aria-label="Add" class="calc-operator">+</button>
+          <button type="button" data-calc-key="0" aria-label="0">0</button>
+          <button type="button" data-calc-key="." aria-label="Decimal point">.</button>
+          <button class="calc-equals" type="submit" aria-label="Equals">=</button>
+        </div>
+        <div class="calculator-tools">
+          <button type="button" data-calc-key="(" aria-label="Open parenthesis">(</button>
+          <button type="button" data-calc-key=")" aria-label="Close parenthesis">)</button>
+          <p id="calculatorHelp" class="calculator-hint">For example, 1200 × 15% = 180</p>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="categoryDialog" class="modal" aria-labelledby="categoryDialogTitle">
+      <form method="dialog" class="modal-card category-manager-card" id="categoryForm" autocomplete="off">
+        <div class="modal-header">
+          <div>
+            <p class="eyebrow">Shared category library</p>
+            <h2 id="categoryDialogTitle">Manage transaction categories</h2>
+          </div>
+          <button class="ghost-button" id="closeCategoryDialog" type="button">Close</button>
+        </div>
+        <p>Add categories for your own income, spending, or internal transfers. Expense categories automatically become available in Budget.</p>
+        <div class="form-grid category-create-row">
+          <label>Category type<select name="categoryType"><option>Expense</option><option>Income</option><option>Transfer</option></select></label>
+          <label>Category name<input name="categoryName" type="text" minlength="2" maxlength="40" placeholder="Example: Farm supplies" required /></label>
+        </div>
+        <p class="form-error" id="categoryError" role="alert"></p>
+        <button class="primary-button" type="submit">Add category</button>
+        <div class="category-library" id="categoryLibrary"></div>
+      </form>
+    </dialog>
+
+    <dialog id="searchDetailDialog" class="modal" aria-labelledby="searchDetailTitle">
+      <form method="dialog" class="modal-card">
+        <div class="modal-header"><h2 id="searchDetailTitle"></h2><button class="ghost-button">Close</button></div>
+        <dl id="searchDetailFields"></dl>
+        <div id="transactionItems"></div>
+        <div id="searchDetailActions"></div>
+      </form>
+    </dialog>
+
+    <dialog id="groceryEditDialog" class="modal" aria-labelledby="groceryEditTitle">
+      <form class="modal-card">
+        <div class="modal-header"><h2 id="groceryEditTitle">Edit grocery items</h2><button class="ghost-button" type="button" data-cancel-edit>Cancel</button></div>
+        <div data-receipt-rows></div>
+        <button type="button" class="ghost-button" data-add-line>Add item</button>
+        <p role="alert"></p>
+        <button class="primary-button" type="submit">Save expense</button>
+      </form>
+    </dialog>
+
+    <dialog id="recordDialog" class="modal" aria-labelledby="recordDialogTitle">
+      <form method="dialog" class="modal-card" id="recordForm">
+        <div class="modal-header">
+          <div>
+            <p class="eyebrow">Local record</p>
+            <h2 id="recordDialogTitle">Add record</h2>
+          </div>
+          <button class="ghost-button" id="closeRecordDialog" type="button">Close</button>
+        </div>
+        <div class="form-grid" id="recordFields"></div>
+        <p class="form-error" id="recordError" role="alert"></p>
+        <menu class="modal-actions">
+          <button class="primary-button" value="save" type="submit">Save record</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <dialog id="investmentTransferDialog" class="modal" aria-labelledby="investmentTransferTitle">
+      <form method="dialog" class="modal-card" id="investmentTransferForm" autocomplete="off">
+        <div class="modal-header">
+          <div>
+            <p class="eyebrow">Investment movement</p>
+            <h2 id="investmentTransferTitle">Move investment money</h2>
+          </div>
+          <button class="ghost-button" id="closeInvestmentTransferDialog" type="button">Close</button>
+        </div>
+        <input name="investmentId" type="hidden" />
+        <div class="form-grid">
+          <label>
+            Direction
+            <select name="direction">
+              <option value="account-to-investment">Account → investment</option>
+              <option value="investment-to-account">Investment → account</option>
+            </select>
+          </label>
+          <label>
+            Account
+            <select name="accountId" required></select>
+          </label>
+          <label>
+            Amount
+            <input name="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required />
+          </label>
+          <label>
+            Movement date
+            <input name="date" type="date" required />
+          </label>
+          <label class="wide">
+            Note
+            <input name="note" type="text" placeholder="Optional reference or explanation" />
+          </label>
+          <output class="investment-transfer-summary wide" id="investmentTransferSummary"></output>
+        </div>
+        <p class="form-error" id="investmentTransferError" role="alert"></p>
+        <menu class="modal-actions">
+          <button class="primary-button" id="investmentTransferSubmit" value="save" type="submit">Move money</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <dialog id="changeVaultDialog" class="modal" aria-labelledby="changeVaultTitle">
+      <form id="changeVaultForm" class="modal-card">
+        <div class="modal-header"><h2 id="changeVaultTitle">Update vault passphrase</h2><button class="ghost-button" type="button" id="cancelVaultChange">Cancel</button></div>
+        <p>Use at least 15 characters. This changes only this device. Keep your old passphrase for earlier backups. If you change it, enable biometric unlock again in Settings.</p>
+        <label>Current PIN or passphrase<input name="current" type="password" required autocomplete="current-password" maxlength="128"></label>
+        <label>New passphrase<input name="next" type="password" required minlength="15" maxlength="128" autocomplete="new-password"></label>
+        <label>Confirm new passphrase<input name="confirmation" type="password" required maxlength="128" autocomplete="new-password"></label>
+        <p class="form-error" role="alert"></p>
+        <button class="primary-button" type="submit">Update vault</button>
+      </form>
+    </dialog>
+
+    <dialog id="securityDialog" class="modal" aria-labelledby="securityDialogTitle">
+      <form method="dialog" class="modal-card" id="securityForm">
+        <div class="modal-header">
+          <div>
+            <p class="eyebrow">Local security</p>
+            <h2 id="securityDialogTitle">Protect your financial vault</h2>
+          </div>
+          <button class="ghost-button" id="closeSecurityDialog" type="button">Close</button>
+        </div>
+        <p>Your PIN or passphrase encrypts financial records with AES-256-GCM. It cannot be recovered if forgotten.</p>
+        <input class="visually-hidden" name="username" type="text" value="local-financial-vault" autocomplete="username" tabindex="-1" aria-hidden="true" />
+        <div class="form-grid">
+          <label>Passphrase (at least 15 characters)<input name="secret" type="password" minlength="15" maxlength="128" autocomplete="new-password" required /></label>
+          <label>Confirm<input name="confirmSecret" type="password" minlength="15" maxlength="128" autocomplete="new-password" required /></label>
+        </div>
+        <p class="form-error" id="securityError" role="alert"></p>
+        <menu class="modal-actions">
+          <button class="primary-button" value="save" type="submit">Enable encryption</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <input id="backupImportInput" type="file" accept="application/json,.json" hidden />
+    <input id="backupVerifyInput" type="file" accept="application/json,.json" hidden />
+    <input id="taxTableImportInput" type="file" accept="application/json,.json" hidden />
+
+    <dialog id="debtPaymentDialog" class="modal" aria-labelledby="debtPaymentName">
+      <form id="debtPaymentForm" class="modal-card">
+        <div class="modal-header"><h2 id="debtPaymentName">Record repayment</h2><button id="cancelDebtPayment" type="button" class="ghost-button">Cancel</button></div>
+        <input name="debtId" type="hidden">
+        <p>Use the actual principal reduction and interest or charges from your lender’s statement. The total is recorded as an expense from the chosen account.</p>
+        <div class="form-grid">
+          <label>Account<select name="accountId" required></select></label>
+          <label>Payment date<input type="date" name="date" required></label>
+          <label>Principal repaid<input type="number" name="principal" min="0" step="0.01" required></label>
+          <label>Interest and charges paid<input type="number" name="interest" min="0" step="0.01" value="0" required></label>
+          <label class="wide">Note<input name="note" maxlength="2000"></label>
+        </div>
+        <p id="debtPaymentError" class="form-error" role="alert"></p>
+        <button class="primary-button" type="submit">Save repayment</button>
+      </form>
+    </dialog>
+    <dialog id="backupRestoreDialog" class="modal" aria-labelledby="backupRestoreTitle">
+      <form id="backupRestoreForm" class="modal-card">
+        <div class="modal-header"><h2 id="backupRestoreTitle">Restore encrypted backup</h2><button id="cancelBackupRestore" class="ghost-button" type="button">Cancel</button></div>
+        <p>Enter the backup’s PIN or passphrase to validate it before replacing any records. The next step shows how many records will be restored.</p>
+        <label>Backup PIN or passphrase<input type="password" name="secret" minlength="6" maxlength="128" autocomplete="off" required></label>
+        <p id="backupRestoreError" class="form-error" role="alert"></p>
+        <button class="primary-button" type="submit">Validate and restore</button>
+      </form>
+    </dialog>
+    <dialog id="backupVerifyDialog" class="modal" aria-labelledby="backupVerifyTitle">
+      <form id="backupVerifyForm" class="modal-card">
+        <div class="modal-header"><h2 id="backupVerifyTitle">Verify encrypted backup</h2><button id="closeBackupVerify" class="ghost-button" type="button">Close</button></div>
+        <p>Enter the PIN or passphrase used to create this backup. Verification reads the backup and its attachments without restoring them.</p>
+        <label>Backup PIN or passphrase<input type="password" name="secret" minlength="6" maxlength="128" autocomplete="off" required></label>
+        <p id="backupVerifyError" class="form-error" role="alert"></p>
+        <p id="backupVerifyStatus" role="status"></p>
+        <button class="primary-button" type="submit">Verify backup</button>
+      </form>
+    </dialog>
+    <script src="session.js"></script>
+    <script src="platform.js?v=4088f7dc0190"></script>
+    <script src="security.js?v=94b063dd53df"></script>
+    <script src="tax-config.js?v=b6ccac9dbf06"></script>
+    <script src="t-bill.js?v=1f7e092cd8b4"></script>
+    <script src="treasury-bond.js?v=477a7db42530"></script>
+    <script src="tbill-tracker.js?v=7e8595db2bac"></script>
+    <script src="tbill-tracker-ui.js?v=ce90a13a3a02"></script>
+    <script src="app-guide.js?v=9104cffd9cfe"></script>
+    <script src="accounting-course.js?v=5bb78a4a7728"></script>
+    <script src="card-stage.js?v=8b38238e3e00"></script>
+    <script src="finance-core.js?v=a3a642273d26"></script>
+    <script src="nearby-qr.js"></script>
+    <script src="nearby-sync-core.js?v=c42a88627d57"></script>
+    <script src="nearby-sync.js?v=fae9405a85bc"></script>
+    <script src="beta.js?v=54bf85dfb57c"></script>
+    <script src="app.js?v=b2f16d2336bb"></script>
+  <script src="web.js"></script></body>
+</html>

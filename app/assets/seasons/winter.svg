@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 32 32">
+<g fill="none" stroke="#529ed7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path id="ice" d="M16 1v30M12 4l4 4 4-4M12 28l4-4 4 4"/>
+<use href="#ice" transform="rotate(60 16 16)"/><use href="#ice" transform="rotate(120 16 16)"/>
+<path fill="#e4faff" d="m16 10 5 3v6l-5 3-5-3v-6z"/></g></svg>

@@ -1,0 +1,1 @@
+globalThis.PFASPlatform??=Object.freeze({native:!1,storage:localStorage});const appStorage=globalThis.PFASPlatform.storage;async function persistEnvelope(a){globalThis.PFASPlatform.native&&await globalThis.PFASPlatform.saveEnvelope(a),appStorage.setItem("pfas-secure-vault-v1",JSON.stringify(a))}

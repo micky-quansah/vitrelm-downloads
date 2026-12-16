@@ -1,0 +1,3 @@
+(()=>{const t=PFASPlatform.demo,e=document.createElement("aside");e.className="trial-strip",e.innerHTML=`<div><strong>${t?"Demo \xB7 resets on reload":"Practice \xB7 saved here"}</strong><small>Use fictional data only</small></div>
+  <a href="${t?"./?practice=1":"./"}">${t?"Practice":"Demo"}</a>
+  <button type="button" data-beta-feedback>Send feedback</button>`,document.querySelector("#app").before(e),"serviceWorker"in navigator&&navigator.serviceWorker.register("./sw.js").then(()=>navigator.serviceWorker.ready).then(()=>{e.querySelector("small").textContent="Offline ready \xB7 sample data only"}).catch(()=>{e.querySelector("small").textContent="Online only \xB7 sample data only"})})();
