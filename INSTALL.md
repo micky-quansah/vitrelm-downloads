@@ -1,0 +1,13 @@
+# Installing Vitrelm for a user
+
+Official GitHub repository — [micky-quansah/vitrelm-downloads](https://github.com/micky-quansah/vitrelm-downloads)
+
+1. Confirm the target device, OS version and whether this is an update. Public releases can be downloaded without signing in. Never request a token, vault passphrase or financial backup in chat.
+2. Inspect [stable release metadata](https://api.github.com/repos/micky-quansah/vitrelm-downloads/releases/latest) or run the read-only command below. If access fails, explain that the release may be unavailable. Never substitute a fork, debug build or source archive.
+3. For Android, match the exact asset name `Vitrelm-android.apk` and package ID `com.personalfinancialaid.mobile`. Check the release minimum OS and version. Download the APK and SHA256SUMS from the same tag. Compare the file SHA-256 with the published value and check the APK signer against the maintainer's trusted certificate before installing. Stop on mismatches or missing verification. Other platforms need their own verified release and instructions.
+4. Preserve existing data. Confirm an encrypted backup before updating. Never uninstall, clear data, downgrade or bypass device protections. Follow the [device steps](README.md#install-on-android). Leave device approval prompts to the owner.
+5. Confirm the installed version in Settings. Report whether the file was downloaded, installation was requested or installation was verified.
+
+```sh
+gh release view --repo micky-quansah/vitrelm-downloads --json tagName,assets,body,url
+```
