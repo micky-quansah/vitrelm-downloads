@@ -2,6 +2,29 @@
 
 Vitrelm helps you track spending, plan a budget, manage debts and follow investments in Ghana. Your records stay on your device. You can use the app offline without creating an account.
 
+## App previews
+
+[Explore the interactive gallery](https://micky-quansah.github.io/vitrelm-downloads/#previews) · [Jump to downloads](#download-vitrelm-136)
+
+These web beta screenshots use fictional records. Select any image to see it at full size.
+
+### Desktop
+
+| Dashboard | Budget |
+| --- | --- |
+| [![Dashboard with available funds and recent activity](previews/dashboard-desktop.png)](previews/dashboard-desktop.png) | [![Budget with monthly spending by category](previews/budget-desktop.png)](previews/budget-desktop.png) |
+| **Savings** | **Transactions** |
+| [![Savings goal progress](previews/savings-desktop.png)](previews/savings-desktop.png) | [![Transactions with filters and account history](previews/transactions-desktop.png)](previews/transactions-desktop.png) |
+
+### Phone
+
+<p align="center">
+<a href="previews/dashboard-phone.png"><img src="previews/dashboard-phone.png" width="23%" alt="Dashboard on phone showing available funds and recent activity"></a>
+<a href="previews/budget-phone.png"><img src="previews/budget-phone.png" width="23%" alt="Budget on phone showing monthly spending by category"></a>
+<a href="previews/savings-phone.png"><img src="previews/savings-phone.png" width="23%" alt="Savings on phone showing emergency fund progress"></a>
+<a href="previews/transactions-phone.png"><img src="previews/transactions-phone.png" width="23%" alt="Transactions on phone showing transaction search and filters"></a>
+</p>
+
 ## Try the free beta
 
 [**Choose your device**](https://micky-quansah.github.io/vitrelm-downloads/) · [**Open the demo**](https://micky-quansah.github.io/vitrelm-downloads/app/) · [Practice with a blank profile](https://micky-quansah.github.io/vitrelm-downloads/app/?practice=1)
