@@ -4,7 +4,7 @@ Vitrelm helps you track spending, plan a budget, manage debts and follow investm
 
 ## App previews
 
-[Explore the interactive gallery](https://micky-quansah.github.io/vitrelm-downloads/#previews) · [Jump to downloads](#download-vitrelm-136)
+[Explore the interactive gallery](https://micky-quansah.github.io/vitrelm-downloads/#previews) · [Jump to downloads](#download-vitrelm-138)
 
 These web beta screenshots use fictional records. Select any image to see it at full size.
 
@@ -35,26 +35,26 @@ Use fictional information only. The demo resets on reload. Practice saves entrie
 
 Tap **Send feedback**, review your answers, then share or copy them into a chat with the person who invited you. The beta stores no responses on a server. Use **Settings → Beta testing** to check for updates or enable daily GitHub checks. On Android, open **More → Settings → Beta testing** after setting up your vault. On a computer, open **Settings → Beta testing**. Choose **Try sample budget** to experiment offline without changing any records, or **Try the web demo** for a full sample profile. Updates are never installed automatically.
 
-## Download Vitrelm 1.3.6
+## Download Vitrelm 1.3.8
 
 Choose **one file** for your device. No GitHub account is needed. Skip GitHub’s automatic “Source code” archives.
 
 | Device | Download | Instructions |
 | --- | --- | --- |
-| Android 13 or newer · build 30 | [Download APK](https://github.com/micky-quansah/vitrelm-downloads/releases/download/v1.3.6/Vitrelm-android.apk) | [Android](#install-on-android) |
-| Windows · x64 | [Download EXE](https://github.com/micky-quansah/vitrelm-downloads/releases/download/v1.3.6/Vitrelm-Windows-x64-Setup.exe) | [Windows](#install-on-windows) |
-| macOS 13 or newer · Intel or Apple silicon | [Download DMG](https://github.com/micky-quansah/vitrelm-downloads/releases/download/v1.3.6/Vitrelm-macOS-universal.dmg) | [Mac](#install-on-mac) |
-| Ubuntu, Debian, Linux Mint · x86-64 | [Download DEB](https://github.com/micky-quansah/vitrelm-downloads/releases/download/v1.3.6/personal-financial-aid-desktop_1.3.6_amd64.deb) | [Debian family](#debian-ubuntu-and-mint) |
-| Fedora and compatible systems · x86-64 | [Download RPM](https://github.com/micky-quansah/vitrelm-downloads/releases/download/v1.3.6/personal-financial-aid-desktop-1.3.6-1.x86_64.rpm) | [RPM](#fedora-and-compatible-systems) |
-| Arch, CachyOS, Manjaro · x86-64 | [Download PKG.TAR.ZST](https://github.com/micky-quansah/vitrelm-downloads/releases/download/v1.3.6/personal-financial-aid-desktop-1.3.6-1-x86_64.pkg.tar.zst) | [Arch family](#arch-cachyos-and-manjaro) |
-| Other compatible Linux desktops · x86-64 | [Download AppImage](https://github.com/micky-quansah/vitrelm-downloads/releases/download/v1.3.6/Vitrelm-Linux-x86_64.AppImage) | [AppImage](#appimage) |
-| Portable Linux folder · x86-64 | [Download TAR.GZ](https://github.com/micky-quansah/vitrelm-downloads/releases/download/v1.3.6/Vitrelm-Linux-x86_64.tar.gz) | [Portable folder](#portable-linux-folder) |
+| Android 13 or newer · build 32 | [Download APK](https://github.com/micky-quansah/vitrelm-downloads/releases/download/v1.3.8/Vitrelm-android.apk) | [Android](#install-on-android) |
+| Windows · x64 | [Download EXE](https://github.com/micky-quansah/vitrelm-downloads/releases/download/v1.3.8/Vitrelm-Windows-x64-Setup.exe) | [Windows](#install-on-windows) |
+| macOS 13 or newer · Intel or Apple silicon | [Download DMG](https://github.com/micky-quansah/vitrelm-downloads/releases/download/v1.3.8/Vitrelm-macOS-universal.dmg) | [Mac](#install-on-mac) |
+| Ubuntu, Debian, Linux Mint · x86-64 | [Download DEB](https://github.com/micky-quansah/vitrelm-downloads/releases/download/v1.3.8/personal-financial-aid-desktop_1.3.8_amd64.deb) | [Debian family](#debian-ubuntu-and-mint) |
+| Fedora and compatible systems · x86-64 | [Download RPM](https://github.com/micky-quansah/vitrelm-downloads/releases/download/v1.3.8/personal-financial-aid-desktop-1.3.8-1.x86_64.rpm) | [RPM](#fedora-and-compatible-systems) |
+| Arch, CachyOS, Manjaro · x86-64 | [Download PKG.TAR.ZST](https://github.com/micky-quansah/vitrelm-downloads/releases/download/v1.3.8/personal-financial-aid-desktop-1.3.8-1-x86_64.pkg.tar.zst) | [Arch family](#arch-cachyos-and-manjaro) |
+| Other compatible Linux desktops · x86-64 | [Download AppImage](https://github.com/micky-quansah/vitrelm-downloads/releases/download/v1.3.8/Vitrelm-Linux-x86_64.AppImage) | [AppImage](#appimage) |
+| Portable Linux folder · x86-64 | [Download TAR.GZ](https://github.com/micky-quansah/vitrelm-downloads/releases/download/v1.3.8/Vitrelm-Linux-x86_64.tar.gz) | [Portable folder](#portable-linux-folder) |
 
 **Updating?** Export an encrypted backup from Settings first. Save it outside the app and keep the passphrase safe. A CSV or PDF cannot restore your vault. If your records appear missing, stop and keep the old app and its data intact.
 
 **Before installing on a computer**, review the signing notes below. These desktop builds have been checked as packages but have not been installation-tested on target devices. For iPhone and iPad use the web beta above.
 
-[Release notes](https://github.com/micky-quansah/vitrelm-downloads/releases/tag/v1.3.6) · [Desktop SHA-256 checksums](https://github.com/micky-quansah/vitrelm-downloads/releases/download/v1.3.6/SHA256SUMS-desktop.txt) · [Android SHA-256 checksum](https://github.com/micky-quansah/vitrelm-downloads/releases/download/v1.3.6/SHA256SUMS) · [All releases](https://github.com/micky-quansah/vitrelm-downloads/releases)
+[Release notes](https://github.com/micky-quansah/vitrelm-downloads/releases/tag/v1.3.8) · [Desktop SHA-256 checksums](https://github.com/micky-quansah/vitrelm-downloads/releases/download/v1.3.8/SHA256SUMS-desktop.txt) · [Android SHA-256 checksum](https://github.com/micky-quansah/vitrelm-downloads/releases/download/v1.3.8/SHA256SUMS) · [All releases](https://github.com/micky-quansah/vitrelm-downloads/releases)
 
 ## Install on Android
 
@@ -88,7 +88,7 @@ Open **Settings → About** to identify your distribution. These builds require 
 Open the DEB with your software installer, then choose **Install**. If it opens as an archive, open a terminal in the download folder and run:
 
 ```sh
-sudo apt install ./personal-financial-aid-desktop_1.3.6_amd64.deb
+sudo apt install ./personal-financial-aid-desktop_1.3.8_amd64.deb
 ```
 
 ### Fedora and compatible systems
@@ -96,7 +96,7 @@ sudo apt install ./personal-financial-aid-desktop_1.3.6_amd64.deb
 Open the RPM with Software and choose **Install**. On Fedora you can also open a terminal in the download folder and run:
 
 ```sh
-sudo dnf install ./personal-financial-aid-desktop-1.3.6-1.x86_64.rpm
+sudo dnf install ./personal-financial-aid-desktop-1.3.8-1.x86_64.rpm
 ```
 
 ### Arch, CachyOS and Manjaro
@@ -104,7 +104,7 @@ sudo dnf install ./personal-financial-aid-desktop-1.3.6-1.x86_64.rpm
 Keep the downloaded package compressed. Open a terminal in its folder and run:
 
 ```sh
-sudo pacman -U ./personal-financial-aid-desktop-1.3.6-1-x86_64.pkg.tar.zst
+sudo pacman -U ./personal-financial-aid-desktop-1.3.8-1-x86_64.pkg.tar.zst
 ```
 
 After installing a DEB, RPM or Arch package, look for **Vitrelm** in the applications menu. If the package manager reports missing dependencies or rejects the package, stop. Avoid forcing installation.
